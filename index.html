@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokkai Mondai 55+ N2 - 問題III Hiểu tổng hợp (Bài 5–8)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 17.5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { border: 1.5px solid var(--pink-border); background: var(--pink-soft); color: var(--pink-dark); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.18s; }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn { border: none; border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); transition: all 0.2s; }
+    .tab-btn.active { background: var(--pink-dark); color: #fff; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28); }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .intro-box { font-size: 15px; color: #5c3d47; background: #fff0f4; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.6; }
+
+    .passage-card { background: #fff9fb; border: 1.5px solid var(--pink-border); border-left: 6px solid var(--pink-dark); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .sec-label { display: inline-block; background: var(--pink-dark); color: #fff; font-size: 12.5px; font-weight: 800; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+
+    .jp-text { font-size: var(--reading-size); line-height: 1.85; color: #24191c; }
+
+    .vi-trans { display: none; margin-top: 8px; padding: 10px 14px; background: #fff0f4; border-radius: 10px; font-size: calc(var(--reading-size) - 2px); line-height: 1.6; color: #5d3e48; border-left: 3px solid var(--pink-mid); }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box { margin-bottom: 16px; padding: 10px 14px; background: #fff; border: 1px dashed #e7bdcc; border-radius: 12px; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+    .question-card { background: #fff; border: 1.5px solid #f0d7e0; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-title { font-size: calc(var(--reading-size) - 0.5px); font-weight: 800; color: var(--pink-dark); margin-bottom: 4px; }
+    .q-vi { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: none; }
+    .q-vi.show { display: block; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ebd0da; background: #fff; font-size: calc(var(--reading-size) - 1.5px); line-height: 1.5; color: var(--text-main); cursor: pointer; transition: all 0.18s; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-num { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink-dark); background: #fff6f9; transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box { display: none; margin-top: 10px; padding: 10px 14px; background: #fff9fb; border-left: 3px solid var(--pink-dark); border-radius: 8px; font-size: 14.5px; line-height: 1.6; color: #4b363d; }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toggle-btn { flex: 1; min-width: 170px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid var(--pink-border); transition: all 0.18s; }
+    .toggle-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel { display: none; background: #fff9fb; border: 1.5px dashed #e5b3c4; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--pink-dark); margin-bottom: 10px; }
+
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.vocab-table th, table.vocab-table td { padding: 9px 10px; border-bottom: 1px solid #f2d5df; text-align: left; }
+    table.vocab-table th { background: #ffe9f0; color: var(--pink-dark); font-weight: 800; }
+    .hv-tag { font-size: 12px; font-weight: 700; color: var(--pink-dark); background: #fff0f4; padding: 2px 7px; border-radius: 6px; }
+
+    .footer-nav { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+    .nav-step-btn { border: none; background: var(--pink-dark); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen { display: none; text-align: center; padding: 40px 24px; background: #fff9fb; border: 1.5px solid var(--pink-border); border-radius: 22px; margin: 10px 0 18px; animation: fadeIn 0.35s ease; }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title { font-size: 26px; font-weight: 800; color: var(--pink-dark); margin-bottom: 12px; }
+    .finish-score { display: inline-block; font-size: 19px; font-weight: 800; color: var(--ok-text); background: var(--ok-bg); border: 1.5px solid var(--ok-border); padding: 8px 22px; border-radius: 999px; margin-bottom: 16px; }
+    .finish-msg { font-size: 16px; color: var(--text-sub); line-height: 1.7; margin-bottom: 24px; }
+    .finish-btn { border: none; background: var(--pink-dark); color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25); }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 N2読解問題55+ — 問題III 統合理解 (Hiểu tổng hợp)</div>
+        <div class="brand-sub">Bài 5–8 (Hoàn tất phần Hiểu tổng hợp) • 8 câu hỏi trắc nghiệm</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 8 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>問題III — Bài 5–8</strong> và khép lại trọn vẹn 8 bài phần <strong>Hiểu tổng hợp (統合理解)</strong> của sách <em>N2読解問題55+</em>!<br />
+        Tiếp tục sang <strong>問題IV — Hiểu chủ trương: Trường văn (主張理解・長文)</strong> nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 5,
+    "title": "問題III-5 (Bài 5)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 56–57)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "誰が老人の世話をするか質問しました。2人の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về việc ai sẽ chăm sóc người già. Hãy đọc ý kiến của 2 người rồi chọn đáp án đúng nhất trong 1, 2, 3, 4.",
+    "sections": [
+      {
+        "label": "Aさん",
+        "jp": "年取った親の世話は自宅で子供がすべきだと考えています。育ててもらった恩もあります。私は5か所ほど施設を見学しましたが、見たところは全てがひどかったです。とても親を預ける気持ちにはなれませんでした。施設では起床も食事も時間が決まっていて自由がありません。その日の体調によってもう少し寝ていたくてもできません。年を取るまで頑張ってきたお年寄りに我慢させるのは本当に気の毒です。介護保険で医者や看護師、訪問介護の人、入浴サービスなどが利用できます。自宅で快適に過ごせるように考えるべきです。幸い私の親はまだ一人で何でもできます。人間は誰でも老人になります。世話をするのも順番です。あなたが過ごしたい老後をあなたの親のために用意してあげてください。",
+        "vi": "Tôi cho rằng việc chăm sóc cha mẹ già nên do con cái thực hiện tại nhà. Cũng còn là vì ơn nghĩa nuôi dưỡng nữa. Tôi đã đi tham quan khoảng 5 cơ sở dưỡng lão nhưng tất cả những nơi tôi xem đều rất tệ. Tôi hoàn toàn không đành lòng gửi cha mẹ vào đó. Ở cơ sở, từ giờ thức dậy đến bữa ăn đều cố định nên chẳng có tự do gì. Dù tùy tình trạng sức khỏe hôm đó muốn ngủ thêm chút cũng không được. Bắt những người già đã vất vả cả đời phải chịu đựng như vậy thật đáng thương. Với bảo hiểm điều dưỡng, ta có thể sử dụng bác sĩ, y tá, nhân viên chăm sóc tại nhà, dịch vụ tắm rửa... Nên tính toán sao cho cha mẹ có thể sống thoải mái tại nhà. May mắn là bố mẹ tôi vẫn có thể tự làm mọi thứ một mình. Con người ai rồi cũng sẽ già đi. Việc chăm sóc cũng là đến lượt thôi. Hãy chuẩn bị cho cha mẹ bạn tuổi già đúng như cách mà bạn muốn được sống khi về già."
+      },
+      {
+        "label": "Bさん",
+        "jp": "私は老後子供に迷惑をかけないように施設で暮らすつもりです。10年間寝たきりの親の世話をしてきました。その間の大変さは口では言えません。昼間は介護の人に頼んで家を空けることもできましたが、夜中は一人で世話をしましたから10年間ほとんどぐっすり寝たことがありませんでした。短期間老人を預かってくれる施設がありますので、親を説得してときどき利用しました。そうして作った休日も旅行に行くどころではなく、ひたすら体を休めるために使いました。私達は親の面倒は子供が見るのが当たり前だという教育を受けて育ったので私もその通りしたわけです。正直言って親が亡くなったときには悲しいよりもほっとしてしまいました。これからは私たちの番です。娘にもお嫁さんにもこんな思いはさせたくありません。",
+        "vi": "Tôi dự định khi về già sẽ sống ở cơ sở dưỡng lão để không làm phiền con cái. Tôi đã chăm sóc bố mẹ nằm liệt giường suốt 10 năm. Nỗi vất vả trong quãng thời gian đó không lời nào tả xiết. Ban ngày tôi có thể nhờ người chăm sóc để ra ngoài, nhưng ban đêm phải tự mình lo liệu nên suốt 10 năm hầu như tôi chưa từng được ngủ sâu giấc lần nào. Vì có những cơ sở nhận chăm sóc người già ngắn hạn nên tôi đã thuyết phục bố mẹ để thi thoảng sử dụng. Ngày nghỉ có được nhờ thế cũng chẳng mơ đến chuyện đi du lịch, mà chỉ dùng để dốc sức nghỉ ngơi cơ thể. Chúng tôi lớn lên với sự giáo dục rằng con cái chăm sóc cha mẹ là điều hiển nhiên nên tôi cũng làm đúng như thế. Nói thật lòng, khi bố mẹ mất, tôi cảm thấy nhẹ nhõm hơn là buồn đau. Từ giờ là đến lượt chúng tôi. Tôi không muốn con gái hay con dâu phải chịu đựng cảm giác như thế này nữa."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 2人は老後の生活についてどんな意見を持っているか。",
+        "q_vi": "Câu 1: Hai người có ý kiến như thế nào về cuộc sống tuổi già?",
+        "options": [
+          "Aさんはいい施設はない、Bさんはあるという意見",
+          "Aさんは施設に入りたくない、Bさんは入りたいという意見",
+          "2人とも理想と現実は違うという意見",
+          "Aさんは親、Bさんは子供のことを考えようという意見"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> A nhấn mạnh hãy nghĩ cho <strong>cha mẹ</strong> (để cha mẹ sống thoải mái tại nhà, đừng bắt người già chịu gò bó ở viện). B lại nhấn mạnh hãy nghĩ cho <strong>con cái</strong> (tự vào viện để không làm phiền con gái, con dâu như mình đã từng vất vả)."
+      },
+      {
+        "q": "問2 2人の性格や置かれている状況を述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng tính cách hoặc hoàn cảnh hiện tại của hai người?",
+        "options": [
+          "Aさんは優しいがBさんはひどい人間だ。",
+          "Aさんは独身だがBさんは結婚している。",
+          "Aさんは介護の経験がないがBさんはある。",
+          "2人とも今1人では何もできない親がいる。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> A nói <em>'May mắn là bố mẹ tôi vẫn có thể tự làm mọi thứ một mình'</em> (chưa từng có kinh nghiệm chăm sóc người bệnh). Còn B đã có <em>10 năm kinh nghiệm</em> chăm sóc cha mẹ nằm liệt giường."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "恩",
+        "hira": "おん",
+        "hv": "ÂN",
+        "meaning": "ân nghĩa, công ơn"
+      },
+      {
+        "word": "気の毒",
+        "hira": "きのどく",
+        "hv": "KHÍ ĐỘC",
+        "meaning": "đáng thương, tội nghiệp"
+      },
+      {
+        "word": "訪問介護",
+        "hira": "ほうもんかいご",
+        "hv": "PHÓNG VẤN GIỚI HỘ",
+        "meaning": "chăm sóc người già tại nhà"
+      },
+      {
+        "word": "寝たきり",
+        "hira": "ねたきり",
+        "hv": "TẨM",
+        "meaning": "nằm liệt giường"
+      },
+      {
+        "word": "ひたすら",
+        "hira": "ひたすら",
+        "hv": "",
+        "meaning": "một mực, chỉ tập trung vào"
+      },
+      {
+        "word": "ほっとする",
+        "hira": "ほっとする",
+        "hv": "",
+        "meaning": "thở phào nhẹ nhõm"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "問題III-6 (Bài 6)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 58–59)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "どんな治療を受けたらいいか聞きました。2人の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về việc nên tiếp nhận điều trị như thế nào. Hãy đọc ý kiến của 2 người rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "Aさん",
+        "jp": "私は治らない病気になったら自宅で好きなように暮らし、入院しなければならない場合でも最低限の治療を受けるだけの（注1）尊厳死がいいと考えていました。ところが自分の娘が意識不明になってからその考えに自信がなくなってしまいました。どんなことをしても娘を死なせたくないという気持ちになりました。他人から見れば娘はもう死んでいるのでしょう。もう十分だという気持ちになることもありますが、一方いまだに希望が捨てられません。それに私にとっては娘がそこにいるだけでいいのです。触ると温かく確かに生きていることが実感できます。娘は早く死なせてくれと言っているかもしれません。それでも私はこの状態が1日でも長く続くことを望んでいます。",
+        "vi": "Trước đây tôi từng nghĩ nếu mắc bệnh không chữa khỏi thì muốn sống tự do tại nhà, dù phải nhập viện cũng chỉ nhận điều trị tối thiểu để ra đi thanh thản (tôn nghiêm tử - chú 1). Thế nhưng từ khi con gái tôi rơi vào trạng thái bất tỉnh, tôi không còn tự tin vào suy nghĩ đó nữa. Tôi có cảm giác dù phải làm bất cứ điều gì cũng không muốn để con gái chết. Người ngoài nhìn vào có lẽ sẽ thấy con gái tôi đã chết rồi. Đôi lúc tôi cũng thấy thế là đủ rồi, nhưng mặt khác tôi vẫn chưa thể từ bỏ hy vọng. Hơn nữa với tôi, chỉ cần con gái vẫn ở đó là đủ rồi. Chạm vào vẫn thấy ấm áp, cảm nhận chắc chắn con vẫn đang sống. Có thể con gái đang bảo hãy để con chết sớm đi, nhưng dù vậy tôi vẫn mong trạng thái này kéo dài thêm dù chỉ 1 ngày."
+      },
+      {
+        "label": "Bさん",
+        "jp": "医者としての立場と患者になったときとでは違います。病院は治療を続けるので死の間際になるとたくさんの管でつながれて身動きできなくなることがよくあります。確かに命はありますが、ただ生きているだけなので疑問を感じることもあります。また時には治療が患者にかえって苦しみを与えることもあります。ですから勝手な考えですが、自分が治る見込みがない病気になったときは自宅で静かに暮らしたいと思っています。死ぬための準備ややり残したことをして死にたいです。痛みなどがひどくて自宅にいられないときは（注2）ホスピスを選びます。治療するのではなく痛みや不安、孤独から救ってもらいたいからです。万一病院に入院という最悪の場合でも積極的な治療は受けないつもりです。",
+        "vi": "Lập trường của bác sĩ và khi trở thành bệnh nhân là khác nhau. Vì bệnh viện luôn tiếp tục điều trị nên khi cận kề cái chết, người bệnh thường bị gắn chằng chịt ống dây không thể cử động. Đúng là vẫn còn giữ được mạng sống, nhưng chỉ đơn thuần là tồn tại nên tôi cũng thấy băn khoăn. Đôi khi việc điều trị lại còn mang đến thêm đau đớn cho bệnh nhân. Vì thế dù là suy nghĩ ích kỷ, nhưng khi bản thân mắc bệnh không còn hy vọng chữa khỏi, tôi muốn sống yên tĩnh tại nhà. Tôi muốn chuẩn bị cho cái chết và làm nốt những việc còn dang dở. Khi cơn đau dữ dội không thể ở nhà, tôi sẽ chọn nhà an dưỡng giảm nhẹ (hospice - chú 2), vì tôi muốn được giải thoát khỏi đau đớn, bất an và cô đơn chứ không phải điều trị. Vạn nhất rơi vào trường hợp xấu nhất là phải nhập viện, tôi cũng định không nhận điều trị tích cực."
+      }
+    ],
+    "notes": [
+      "（注1）尊厳死（そんげんし）：回復の見込みがない時に無制限に治療をしないこと (cái chết tôn nghiêm: không điều trị kéo dài vô hạn khi không còn hy vọng hồi phục)",
+      "（注2）ホスピス：病気を積極的に直すための治療をしないで、痛みや苦しみを取るだけの治療をする施設 (cơ sở chăm sóc giảm nhẹ, không chữa bệnh tích cực mà chỉ giảm đau đớn)"
+    ],
+    "questions": [
+      {
+        "q": "問1 現代の病院の治療について述べているのはどれか。",
+        "q_vi": "Câu 1: Câu nào nêu đúng về việc điều trị tại bệnh viện hiện đại?",
+        "options": [
+          "病院では最後はいろいろな管でつながれる治療になってしまう。",
+          "病院はあきらめない人が治療をし続ける場所になっている。",
+          "病院の治療は患者の希望とは全く違っている。",
+          "病院では患者を苦しめても治療することがある。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Ở đoạn B nêu rõ: <strong>「また時には治療が患者にかえって苦しみを与えることもあります。」</strong> (Đôi khi việc điều trị lại mang đến thêm đau đớn cho bệnh nhân)."
+      },
+      {
+        "q": "問2 尊厳死についての2人の意見はどれか。",
+        "q_vi": "Câu 2: Ý kiến của hai người về 'cái chết tôn nghiêm (尊厳死)' là câu nào?",
+        "options": [
+          "AさんもBさんも治らない時は何もしないほうがいいと言っている。",
+          "2人とも病院での治療を否定し尊厳死がいいと言っている。",
+          "Aさんは場合によって尊厳死を否定、Bさんは尊厳死を希望している。",
+          "Aさんはどちらでもいい、Bさんは病院での尊厳死を希望している。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> A trước đây đồng ý nhưng từ khi con gái bất tỉnh thì thay đổi, không muốn từ bỏ (tùy trường hợp mà phủ định). Còn B luôn mong muốn được ra đi thanh thản, không điều trị kéo dài."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "尊厳死",
+        "hira": "そんげんし",
+        "hv": "TÔN NGHIÊM TỬ",
+        "meaning": "cái chết tôn nghiêm"
+      },
+      {
+        "word": "意識不明",
+        "hira": "いしきふめい",
+        "hv": "Ý THỨC BẤT MINH",
+        "meaning": "bất tỉnh, hôn mê"
+      },
+      {
+        "word": "死の間際",
+        "hira": "しのまぎわ",
+        "hv": "TỬ GIAN TẾ",
+        "meaning": "lúc cận kề cái chết"
+      },
+      {
+        "word": "身動き",
+        "hira": "みうごき",
+        "hv": "THÂN ĐỘNG",
+        "meaning": "cử động cơ thể"
+      },
+      {
+        "word": "見込み",
+        "hira": "みこみ",
+        "hv": "KIẾN NHẬP",
+        "meaning": "triển vọng, hy vọng"
+      },
+      {
+        "word": "万一",
+        "hira": "まんいち",
+        "hv": "VẠN NHẤT",
+        "meaning": "vạn nhất, chẳng may"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "問題III-7 (Bài 7)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 60–61)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "A社とB社の成果主義に対する状況や意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Hãy đọc tình hình và ý kiến về chế độ lương theo năng lực/kết quả (成果主義) của công ty A và công ty B rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "A社",
+        "jp": "わが社は成果主義を取り入れて5年ほど経つが、成果が上がっていない。営業は自分で3ヶ月の目標を設定してその達成を目標に働いているが、最近その目標を低くする社員が増えている。達成できないことを恐れるあまりの行動だと思われる。給料が下がったために不安になったり働く意欲がなくなったりしている社員も見受けられる。彼らは辞めてしまうかもしれない。個人成績が悪いので当然会社全体の営業成績もよくない。また社員同士の競争が激しくなり以前のように教え合ったり協力したりという楽しい雰囲気がなくなった。その上自分が公平に評価されていないと上司に対する不満を持つ社員が増えた。成果主義を廃止したほうがいいという声もある。成果主義が悪いのか導入方法が悪いのかをチェックし直して今後どうするべきかを決める時期にきている。",
+        "vi": "Công ty chúng tôi áp dụng chế độ lương theo kết quả đã được khoảng 5 năm nhưng thành tích không tăng lên. Bộ phận kinh doanh tự đặt mục tiêu 3 tháng để phấn đấu, nhưng gần đây số nhân viên đặt mục tiêu thấp đi ngày càng tăng — có lẽ vì quá sợ không đạt được. Cũng thấy nhiều nhân viên lo lắng và mất động lực làm việc do bị giảm lương, họ có thể sẽ nghỉ việc. Thành tích cá nhân kém nên đương nhiên thành tích kinh doanh chung của cả công ty cũng không tốt. Hơn nữa cạnh tranh giữa các nhân viên trở nên gay gắt, bầu không khí vui vẻ chỉ bảo và hợp tác lẫn nhau như trước không còn nữa. Chưa kể ngày càng nhiều nhân viên bất mãn với cấp trên vì cho rằng mình không được đánh giá công bằng. Có ý kiến bảo nên bãi bỏ chế độ này. Đã đến lúc phải kiểm tra lại xem bản thân chế độ xấu hay cách áp dụng xấu để quyết định hướng đi tiếp theo."
+      },
+      {
+        "label": "B社",
+        "jp": "7年前に営業部門の社員に売上げの10%を与える成果主義にした。最初は頑張る社員が増えて営業成績も順調だったが、次第に給料の差が開いてきた。成績の悪い社員は希望がないためか辞めてしまうので、新入社員の研修に時間を取られるようになった。また営業ではない社員の評価が難しかったので、成果主義を変更することにした。今では8人ずつのグループを作り社員同士で評価し合うことにした。また「課のメンバーと協力する」などということも評価の中に入れたから、自分だけよければいいという人が減ってきた。評価の結果は点数にしていくら給料を上げるかも公表している。この制度に対する社員の満足度は高い。社員に安定した職場や一定の給料を与え、働く意欲を持たせたことが会社に利益をもたらしている。",
+        "vi": "7 năm trước chúng tôi áp dụng chế độ thưởng theo kết quả là trao 10% doanh số cho nhân viên kinh doanh. Ban đầu nhiều nhân viên cố gắng nên doanh số thuận lợi, nhưng dần dần khoảng cách lương bổng ngày càng nới rộng. Nhân viên thành tích kém có lẽ vì mất hy vọng nên nghỉ việc, khiến công ty tốn nhiều thời gian đào tạo nhân viên mới. Ngoài ra việc đánh giá nhân viên không thuộc bộ phận kinh doanh rất khó nên chúng tôi quyết định sửa đổi chế độ. Hiện nay chúng tôi chia thành từng nhóm 8 người để nhân viên đánh giá lẫn nhau, đồng thời đưa cả tiêu chí 'hợp tác với thành viên trong phòng' vào đánh giá nên những người ích kỷ chỉ nghĩ cho mình đã giảm đi. Kết quả đánh giá được quy ra điểm số và công khai rõ mức tăng lương. Mức độ hài lòng của nhân viên rất cao. Việc mang lại môi trường ổn định, lương cố định và động lực làm việc đang đem lại lợi nhuận cho công ty."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 両社に共通する成果主義の問題点は何だったか。",
+        "q_vi": "Câu 1: Vấn đề chung của chế độ lương theo kết quả ở cả hai công ty là gì?",
+        "options": [
+          "社員が直ぐに辞めてしまったこと",
+          "社員の給料の差が大きくなったこと",
+          "目標を低くする社員がいたこと",
+          "評価するのが難しかったこと"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Cả hai công ty đều gặp khó khăn trong khâu <strong>đánh giá (評価)</strong>: ở công ty A nhân viên bất mãn vì cảm thấy không được đánh giá công bằng; ở công ty B khó đánh giá nhân viên không thuộc bộ phận kinh doanh."
+      },
+      {
+        "q": "問2 両社の記事の内容と合っているのはどれか。",
+        "q_vi": "Câu 2: Nội dung nào khớp với bài viết về cả hai công ty?",
+        "options": [
+          "A社は成果主義を廃止、B社は継続しようとしている。",
+          "両社とも成果主義の導入後問題が起きた。",
+          "A社は成果主義を否定、B社は肯定している。",
+          "両者とも成果主義の成果に疑問を持っていない。"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Cả hai công ty sau khi áp dụng chế độ lương theo kết quả đều nảy sinh vấn đề (công ty A đang xem xét lại, công ty B đã sửa đổi cách đánh giá)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "成果主義",
+        "hira": "せいかしゅぎ",
+        "hv": "THÀNH QUẢ CHỦ NGHĨA",
+        "meaning": "chế độ lương theo kết quả/năng lực"
+      },
+      {
+        "word": "意欲",
+        "hira": "いよく",
+        "hv": "Ý DỤC",
+        "meaning": "động lực, ý chí"
+      },
+      {
+        "word": "公平に",
+        "hira": "こうへいに",
+        "hv": "CÔNG BÌNH",
+        "meaning": "một cách công bằng"
+      },
+      {
+        "word": "廃止する",
+        "hira": "はいしする",
+        "hv": "PHẾ CHỈ",
+        "meaning": "bãi bỏ"
+      },
+      {
+        "word": "順調",
+        "hira": "じゅんちょう",
+        "hv": "THUẬN ĐIỀU",
+        "meaning": "thuận lợi, suôn sẻ"
+      },
+      {
+        "word": "公表する",
+        "hira": "こうひょうする",
+        "hv": "CÔNG BIỂU",
+        "meaning": "công bố công khai"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "問題III-8 (Bài 8)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 62–63)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "自己責任について聞きました。2人の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về 'trách nhiệm cá nhân' (自己責任). Hãy đọc ý kiến của 2 người rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "A氏",
+        "jp": "ホームレスや貧しい人に対して「自己責任」という言葉が浴びせられるようになった。様々な意見があるが、この言葉が使われるようになったのはまだ最近のことだ。社会にゆとりがあって弱い立場の人を受け入れる気持ちがあった時代にはこんなことは言わなかった。個人が努力することも大切だが、仕事がなくて困っている人に対して「自己責任」だと言うだけでは何の解決にもならない。ただ絶望するだけだ。私たちの社会はいつからこんなに冷たくなってしまったのか。「自己責任」と言うとき私たちは自分たちには何の関係も責任もないと考える。だから見過ごしても心は痛まない。しかし普通に生きている人が突然酷い状況に陥ることもある。誰にもその可能性がある。病気の親の世話のために会社を辞めた若者がその後就職できなくなったそうだ。彼にも同じ言葉を投げかけられようか。人間は助け合うから人間なのだと思う。",
+        "vi": "Gần đây người ta hay ném cụm từ 'trách nhiệm cá nhân' vào những người vô gia cư và người nghèo. Dù có nhiều ý kiến nhưng cách dùng từ này mới xuất hiện gần đây thôi. Vào thời đại mà xã hội còn dư dả và sẵn lòng bao dung với kẻ yếu thế, người ta không nói như thế. Cá nhân nỗ lực cũng quan trọng, nhưng với những người khó khăn thất nghiệp mà chỉ bảo 'do tự mình chịu trách nhiệm' thì chẳng giải quyết được gì, chỉ khiến họ tuyệt vọng thôi. Xã hội của chúng ta trở nên lạnh lùng từ bao giờ vậy? Khi nói 'trách nhiệm cá nhân', chúng ta nghĩ mình chẳng có liên quan hay trách nhiệm gì, nên dù làm ngơ cũng không thấy áy náy. Nhưng một người đang sống bình thường cũng có thể đột ngột rơi vào hoàn cảnh tồi tệ. Ai cũng có khả năng đó. Nghe nói có thanh niên nghỉ việc để chăm bố mẹ ốm rồi sau đó không tìm được việc nữa. Chẳng lẽ ta cũng ném câu nói đó vào anh ta sao? Tôi nghĩ con người sở dĩ là con người chính vì biết giúp đỡ lẫn nhau."
+      },
+      {
+        "label": "B氏",
+        "jp": "テレビで生活保護の若者の生活を見たが、国からお金をもらって何もせずに暮らしていた。彼らがカラオケで一晩中歌っているのを見て税金の無駄だとはらがたった。時間があっても何かを勉強しようとしない。努力しないから結局肉体労働につくしかない。その仕事も熱心に探してはいなかった。ちょっと断られただけで次の会社に電話する気をなくしていた。仕事をする気がないようだ。景気が悪くなったら仕事は減る。年を取ったら肉体労働はできない。社会が悪いという人がいるが「自己責任」だと言いたくなる。もし保護がもらえなければホームレスになるしかない。厳しい状況は理解できるが、抜け出す努力が足りないのではないか。彼らにも多くのチャンスがあったはずだし現在でもまだやりようがあると思う。私から見るとホームレスは好きでホームレスをしているようにしか見えない。",
+        "vi": "Tôi xem trên TV thấy cuộc sống của những thanh niên hưởng trợ cấp xã hội: họ nhận tiền từ nhà nước rồi sống chẳng làm gì cả. Thấy họ hát karaoke suốt đêm tôi thấy tức giận vì thật lãng phí tiền thuế. Có thời gian cũng chẳng chịu học hành gì. Không nỗ lực nên rốt cuộc chỉ làm được lao động chân tay. Mà công việc đó họ cũng chẳng tìm kiếm nhiệt tình: mới bị từ chối chút đã nản không muốn gọi cho công ty tiếp theo. Có vẻ chẳng có ý định đi làm. Kinh tế xấu thì việc giảm đi, lớn tuổi rồi thì không làm lao động chân tay được nữa. Có người đổ lỗi cho xã hội nhưng tôi lại muốn bảo đó là 'trách nhiệm cá nhân'. Nếu không nhận được trợ cấp thì chỉ có nước thành người vô gia cư thôi. Dù hiểu hoàn cảnh khó khăn, nhưng chẳng phải họ thiếu nỗ lực để thoát ra sao? Họ hẳn đã có rất nhiều cơ hội và hiện tại vẫn còn cách xoay xở. Theo tôi nhìn thì người vô gia cư cứ như thể họ thích làm vô gia cư vậy."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 2人のホームレスや貧しい人たちに対する考えはどれか。",
+        "q_vi": "Câu 1: Quan điểm của hai người đối với người vô gia cư và người nghèo là câu nào?",
+        "options": [
+          "両者とも助けるべき人と助けが必要じゃない人がいると考えている。",
+          "2人とも個人の努力なしには解決できないと言っている。",
+          "B氏は個人に責任がA氏は個人には全く責任がないと考えている。",
+          "主にA氏は社会にB氏は個人に原因があると考えている。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Ông A chủ yếu quy nguyên nhân cho <strong>xã hội</strong> (sự lạnh lùng, thiếu bao dung, rủi ro bất ngờ). Ông B chủ yếu quy nguyên nhân cho <strong>cá nhân</strong> (thiếu nỗ lực, lười biếng)."
+      },
+      {
+        "q": "問2 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 2: Nội dung nào khớp với bài văn?",
+        "options": [
+          "2人ともホームレスや貧しい人に対する解決策を述べていない。",
+          "2人とも自分たちはこのような状態にはならないと考えている。",
+          "2人とも努力しない人を助けたくないと考えている。",
+          "2人ともホームレスや貧しい人にはチャンスがないと考えている。"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Cả hai người đều chỉ nêu quan điểm và phê phán/trình bày thực trạng chứ <strong>không đưa ra giải pháp cụ thể nào</strong> cho người vô gia cư và người nghèo."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "浴びせる",
+        "hira": "あびせる",
+        "hv": "DỤC",
+        "meaning": "trút vào, ném vào (lời nói)"
+      },
+      {
+        "word": "見過ごす",
+        "hira": "みすごす",
+        "hv": "KIẾN QUÁ",
+        "meaning": "làm ngơ, bỏ qua"
+      },
+      {
+        "word": "陥る",
+        "hira": "おちいる",
+        "hv": "HÃM",
+        "meaning": "rơi vào (hoàn cảnh xấu)"
+      },
+      {
+        "word": "生活保護",
+        "hira": "せいかつほご",
+        "hv": "SINH HOẠT BẢO HỘ",
+        "meaning": "trợ cấp xã hội"
+      },
+      {
+        "word": "肉体労働",
+        "hira": "にくたいろうどう",
+        "hv": "NHỤC THỂ LAO ĐỘNG",
+        "meaning": "lao động chân tay"
+      },
+      {
+        "word": "やりよう",
+        "hira": "やりよう",
+        "hv": "",
+        "meaning": "cách làm, cách xoay xở"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 17.5;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(14, Math.min(25, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false; currentIdx = idx; showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) { selectExercise(data.length - 1); return; }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) { selectExercise(next); }
+      else if (next === data.length && dir === 1) { showFinishScreen(); }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0; let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (selectedMap[`${pIdx}-${qIdx}`] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() { selectedMap = {}; selectExercise(0); }
+
+    function resetCurrent() {
+      data[currentIdx].questions.forEach((_, qIdx) => { delete selectedMap[`${currentIdx}-${qIdx}`]; });
+      showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function pickOption(qIdx, optIdx) { selectedMap[`${currentIdx}-${qIdx}`] = optIdx; render(); }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      document.getElementById('navTabs').innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const sectionsHtml = item.sections.map(s => `
+        <div class="passage-card">
+          <div class="sec-label">${s.label}</div>
+          <div class="jp-text">${s.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${s.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})"><span class="opt-num">${optIdx + 1}</span><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}"><strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr><td><strong>${v.word}</strong></td><td>${v.hira}</td><td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td><td>${v.meaning}</td></tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="intro-box">
+          <strong>${item.intro}</strong>
+          <div class="vi-trans ${showTrans ? 'show' : ''}" style="margin-top:6px;">${item.intro_vi}</div>
+        </div>
+        ${sectionsHtml}
+        ${notesHtml}
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}</button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}</button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}</button>
+        </div>
+        ${questionsHtml}
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead><tr><th>Từ vựng</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
